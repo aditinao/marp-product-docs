@@ -2,35 +2,47 @@
 marp: true
 title: "Aurora API – Product Documentation"
 author: "Technical Writer"
-theme: default
+theme: gaia
 paginate: true
-footer: "Aurora API • Docs • 23f2003906@ds.study.iitm.ac.in"
+footer: "Aurora API · Docs · 23f2003906@ds.study.iitm.ac.in"
 ---
 
 <style>
 section {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top left, #111827, #020617);
-  color: #f9fafb;
+  background: radial-gradient(circle at top left, #020617, #020617 40%, #0b1120);
+  color: #e5e7eb;
   padding: 56px;
 }
 section.lead {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+}
+.badge-row {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 .badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.7rem;
-  background: rgba(15,23,42,0.85);
-  border: 1px solid rgba(148,163,184,0.5);
+  font-size: 0.75rem;
+  background: rgba(15,23,42,0.9);
+  border: 1px solid rgba(148,163,184,0.6);
 }
 pre code {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px 16px;
+  font-size: 0.8rem;
+}
+.algonote {
+  font-size: 0.85rem;
+  opacity: 0.8;
 }
 </style>
 
@@ -38,43 +50,54 @@ pre code {
 # Aurora API
 ### Product Documentation
 
-<span class="badge">API</span>
-<span class="badge">Docs</span>
-<span class="badge">Architecture</span>
+API platform for data-driven products.
+
+<div class="badge-row">
+  <span class="badge">REST</span>
+  <span class="badge">JSON</span>
+  <span class="badge">Analytics</span>
+  <span class="badge">Marp</span>
+</div>
 
 Contact: **23f2003906@ds.study.iitm.ac.in**
 
 ---
 
-# Why Marp?
+![bg cover](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80)
 
-- Documentation lives as **Markdown**
-- Tracked using **Git**
-- Exportable to **HTML / PDF / PPTX**
-- Ideal for product and developer docs
+<!-- _class: lead -->
+<!-- _color: #ffffff -->
 
-> One source. Multiple formats.
+# From Markdown → Docs
+
+- Single **Markdown** source of truth  
+- Versioned with **Git**  
+- Export to **HTML / PDF / PPTX**  
+- Perfect for long-lived product documentation  
+
+_“One repo, many formats.”_
 
 ---
 
 # Documentation Goals
 
-- Faster developer onboarding
-- Clear API usage examples
-- Fewer integration errors
-- Versioned, reviewable docs
+- Onboard developers in **< 30 minutes**
+- Provide copy-paste **API recipes**
+- Clarify **error model** and **rate limits**
+- Make changes easy to review in pull requests
 
 ---
 
-# API Example
+# Create Project – Example
 
 ```http
 POST /v1/projects
-Content-Type: application/json
 Authorization: Bearer <TOKEN>
+Content-Type: application/json
 
 {
   "name": "Risk Analytics",
+  "region": "eu-west-1",
   "owner_email": "23f2003906@ds.study.iitm.ac.in"
 }
 ```
@@ -91,23 +114,42 @@ Authorization: Bearer <TOKEN>
 
 # Algorithmic Complexity
 
-Average lookup time:
+Average read latency:
 
-Inline math: $T(n) = T_{net} + T_{cpu}(n)$
+Inline: $T(n) = T_{net} + T_{cpu}(n)$
 
-Block math:
+Block:
 
 $$
-T_{cpu}(n) = O(\\log n)
+T_{cpu}(n) = O(\log n)
 $$
 
-Ensures scalable performance as data grows.
+<div class="algonote">
+Indexes keep lookups logarithmic, so performance stays predictable
+even as data volume grows.
+</div>
+
+---
+
+# Error Model (HTTP)
+
+| Code | Meaning       | Typical Cause          |
+|------|--------------|------------------------|
+| 400  | Bad Request   | Invalid JSON / fields  |
+| 401  | Unauthorized  | Missing / bad token    |
+| 409  | Conflict      | Duplicate resource     |
+| 429  | Rate Limited  | Too many requests      |
+| 500  | Server Error  | Unexpected failure     |
+
+Use `X-Request-Id` when contacting support.
 
 ---
 
 <!-- _class: lead -->
 # Thank You
 
-Questions?  
+Questions? Feedback?  
 
 📧 **23f2003906@ds.study.iitm.ac.in**
+
+_Live, version-controlled product docs powered by Marp._
